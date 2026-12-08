@@ -12,6 +12,7 @@ Forked from and based on [vscode-apl-debug](https://github.com/tiamatica/vscode-
 - Syntax-highlighted output with clickable error links
 - `Ctrl+Enter` to execute with tracing
 - `/link` command to link workspace folders to APL namespaces
+- **Help** button (or `/help`) lists the REPL's own commands
 
 ### Debugging
 - Step through `.apl` files with full debug support (step into, step over, trace back/forward, cutback)

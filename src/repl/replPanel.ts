@@ -222,6 +222,7 @@ export class ReplViewProvider implements vscode.WebviewViewProvider, vscode.Disp
 			<button id="connect-btn" title="Connect to interpreter">Connect</button>
 			<button id="clear-btn" title="Clear output">Clear</button>
 			<button id="interrupt-btn" title="Interrupt execution" disabled>Interrupt</button>
+			<button id="help-btn" title="List the REPL commands">Help</button>
 		</div>
 		<div id="output"></div>
 		<div id="input-area">

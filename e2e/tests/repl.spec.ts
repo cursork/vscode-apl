@@ -12,6 +12,16 @@ test.describe('REPL panel, with no interpreter', () => {
 		await expect(vscode.repl.locator('#output')).toBeEmpty();
 	});
 
+	test('the Help button lists the REPL commands, and returns focus to the input', async ({ vscode }) => {
+		await vscode.openRepl();
+		const output = vscode.repl.locator('#output');
+
+		await vscode.repl.locator('#help-btn').click();
+		await expect(output).toContainText('/link');
+		await expect(output).toContainText('/disconnect');
+		await expect(vscode.repl.locator('#input')).toBeFocused();
+	});
+
 	test('clicking a language bar character puts it in the input and returns focus there', async ({ vscode }) => {
 		await vscode.openRepl();
 		const input = vscode.repl.locator('#input');
