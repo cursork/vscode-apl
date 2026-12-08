@@ -1,5 +1,5 @@
 import { defineConfig } from '@vscode/test-cli';
-import { findDyalogExe } from './out/findDyalog.js';
+import { findDyalogExe } from './out/session/findDyalogExe.js';
 import { writeFileSync, existsSync, mkdirSync } from 'fs';
 
 const dyalogExe = findDyalogExe();
