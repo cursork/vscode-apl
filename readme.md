@@ -99,7 +99,7 @@ npm run test:ui:dyalog    # Playwright again, with a real Dyalog: connect, Link,
 npm run test:ui:report    # open the report of the last run (traces and screenshots of failures)
 ```
 
-The Playwright tests are in `e2e/`. Each test starts its own VS Code, at a fixed version with a new profile and a copy of `sampleWorkspace/`, and installs the extensions it needs from the marketplace at fixed versions (set in `e2e/global-setup.ts`). `press` fails if the key did not reach the window, so a test that expects a key to do nothing cannot pass by accident.
+The Playwright tests are in `e2e/`, with their own guide in [e2e/README.md](e2e/README.md). Each test starts its own VS Code, at a fixed version with a new profile and a copy of `sampleWorkspace/`, and installs the extensions it needs from the marketplace at fixed versions (set in `e2e/global-setup.ts`). `press` fails if the key did not reach the window, so a test that expects a key to do nothing cannot pass by accident.
 
 `test:ui` needs no interpreter, and tells the extension never to start one, so it runs the same with or without Dyalog installed. The tests tagged `@dyalog` are the ones that need it; `test:ui:dyalog` runs them, and fails if there is no Dyalog. They attach a screenshot of the window at each step to the report.
 
