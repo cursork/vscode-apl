@@ -1,4 +1,4 @@
-name: update visual baselines
+name: Update visual baselines
 
 # Manual trigger: regenerate the committed visual baselines (e2e/baselines/) on
 # the GitHub Linux runner, the same environment tests.yml compares in. Same OS,
