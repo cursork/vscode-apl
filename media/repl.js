@@ -11,6 +11,7 @@
 	const connectBtn = document.getElementById('connect-btn');
 	const clearBtn = document.getElementById('clear-btn');
 	const interruptBtn = document.getElementById('interrupt-btn');
+	const helpBtn = document.getElementById('help-btn');
 	const tabListEl = document.getElementById('tab-list');
 	const newTabBtn = document.getElementById('new-tab-btn');
 
@@ -54,6 +55,7 @@
 		connectBtn.addEventListener('click', handleConnect);
 		clearBtn.addEventListener('click', handleClear);
 		interruptBtn.addEventListener('click', handleInterrupt);
+		helpBtn.addEventListener('click', handleHelp);
 		newTabBtn.addEventListener('click', handleNewTab);
 
 		// Set up clickable error locations
@@ -551,6 +553,12 @@
 	// Interrupt execution
 	function handleInterrupt() {
 		vscode.postMessage({ command: 'interrupt' });
+	}
+
+	// List the REPL commands, as typing /help does. Needs no interpreter.
+	function handleHelp() {
+		vscode.postMessage({ command: 'execute', code: '/help' });
+		inputEl.focus();
 	}
 
 	// --- Output highlighting helpers ---

@@ -1,4 +1,4 @@
-name: update visual baselines
+name: Update visual baselines
 
 # Manual trigger: regenerate the committed visual baselines (e2e/baselines/) on
 # the GitHub Linux runner, the same environment tests.yml compares in. Same OS,
@@ -32,7 +32,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
-          node-version: lts/*
+          # A fixed major: lts/* moves to the next release line with no change here.
+          node-version: 26
           cache: npm
       - run: npm ci
 
