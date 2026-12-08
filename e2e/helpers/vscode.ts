@@ -348,12 +348,16 @@ export const test = base.extend<VSCodeOptions & { vscode: VSCode }>({
 				'--skip-release-notes',
 				'--disable-updates',
 				'--new-window',
+				// VS Code otherwise starts the user's login shell to read its environment, and
+				// puts up an error popup, over the REPL, if that shell is slow. The tests' own
+				// environment is the one wanted in any case.
+				'--force-disable-user-env',
 				// No sandbox for the Linux runner, where VS Code would need a setuid helper.
 				...(process.platform === 'linux' ? ['--no-sandbox'] : []),
 				workspace,
 			],
 			env: cleanEnv() as { [key: string]: string },
-			...(RECORDING ? { recordVideo: { dir: testInfo.outputPath('video') } } : {}),
+			...(RECORDING ? { recordVideo: { dir: testInfo.outputPath('video'), size: { width: WINDOW_SIZE[0], height: WINDOW_SIZE[1] } } } : {}),
 		});
 		await app.context().tracing.start({ screenshots: true, snapshots: true });
 
