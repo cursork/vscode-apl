@@ -13,3 +13,8 @@ sampleWorkspace
 docs/*
 .claude/*
 .vscode-test.mjs
+e2e/**
+playwright.config.ts
+test-results/**
+playwright-report/**
+.github/**

@@ -1,0 +1,74 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Manual rerun: useful after merging a baselines PR, which does not trigger this itself.
+  workflow_dispatch:
+
+jobs:
+  unit:
+    name: unit and integration (mock interpreter)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  ui:
+    name: real VS Code (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+
+      - name: Cache the VS Code under test and its extensions
+        uses: actions/cache@v5
+        with:
+          path: .vscode-test
+          key: vscode-test-${{ runner.os }}-${{ hashFiles('e2e/global-setup.ts') }}
+
+      - name: Install the system libraries VS Code needs
+        # VS Code is Chromium underneath, so Chromium's list covers it. No browser
+        # is downloaded: the tests drive VS Code itself.
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update && npx playwright install-deps chromium && break
+            echo "::warning::apt attempt $i failed; retrying in 15s"; sleep 15
+          done
+
+      - run: npm run build
+
+      - name: Functional tests
+        # xvfb gives VS Code a display to draw on.
+        run: xvfb-run -a --server-args="-screen 0 1920x1080x24" npx playwright test --project=functional
+
+      - name: Visual tests
+        # Compared with e2e/baselines/, which update-baselines.yml makes on this
+        # same kind of runner. Runs even if a functional test failed.
+        if: always()
+        run: xvfb-run -a --server-args="-screen 0 1920x1080x24" npx playwright test --project=visual
+
+      - name: Upload the report
+        # Traces, screenshots and image diffs for anything that failed.
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7

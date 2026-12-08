@@ -10,3 +10,5 @@ link.json
 sampleWorkspace/.vscode/
 .claude/
 docs/prs/
+test-results/
+playwright-report/

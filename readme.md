@@ -87,6 +87,30 @@ code --install-extension vscode-apl-<version>.vsix
 
 Or use **Extensions > Install from VSIX...** from the command palette.
 
+### Tests
+
+```bash
+npm test                  # unit and integration tests, against a mock interpreter
+npm run test:dyalog       # the same, plus a real Dyalog
+npm run test:e2e          # inside a VS Code extension host, through the VS Code API
+npm run test:ui           # a real VS Code window driven with Playwright: keys, clicks, the REPL panel
+npm run test:ui:record    # the same, with a captioned video of each test in the report
+npm run test:ui:dyalog    # Playwright again, with a real Dyalog: connect, Link, a breakpoint in the gutter
+npm run test:ui:report    # open the report of the last run (traces and screenshots of failures)
+```
+
+The Playwright tests are in `e2e/`. Each test starts its own VS Code, at a fixed version with a new profile and a copy of `sampleWorkspace/`, and installs the extensions it needs from the marketplace at fixed versions (set in `e2e/global-setup.ts`). `press` fails if the key did not reach the window, so a test that expects a key to do nothing cannot pass by accident.
+
+`test:ui` needs no interpreter, and tells the extension never to start one, so it runs the same with or without Dyalog installed. The tests tagged `@dyalog` are the ones that need it; `test:ui:dyalog` runs them, and fails if there is no Dyalog. They attach a screenshot of the window at each step to the report.
+
+Tests tagged `@visual` compare a screenshot of the extension's own UI with a baseline in `e2e/baselines/`. The baselines are made on the GitHub Linux runner by the **update visual baselines** workflow, and only match there:
+
+```bash
+npm run test:ui:visual                # compare with the committed (Linux) baselines
+npm run test:ui:visual:local:update   # on another OS: make baselines outside git...
+npm run test:ui:visual:local          # ...and compare with those
+```
+
 ## License
 
 [MIT](LICENSE.txt)

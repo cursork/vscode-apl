@@ -31,7 +31,7 @@
   "scripts": {
     "compile": "tsc -p ./",
     "lint": "eslint src --ext ts",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p e2e",
     "esbuild-base": "esbuild ./src/extension.ts --bundle --tsconfig=./tsconfig.json --external:vscode --format=cjs --platform=node --outfile=dist/extension.js",
     "watch": "npm run -S esbuild-base -- --sourcemap --sources-content=false --watch",
     "build": "npm run -S esbuild-base -- --sourcemap --sources-content=false",
@@ -40,9 +40,17 @@
     "test": "npm run compile && npx mocha --ui tdd --require out/tests/helpers/register-vscode-stub.js --timeout 10000 out/tests/unit/*.test.js out/tests/integration/*.test.js",
     "test:unit": "npm run compile && npx mocha --ui tdd --require out/tests/helpers/register-vscode-stub.js out/tests/unit/*.test.js",
     "test:dyalog": "npm run compile && cross-env DYALOG_TESTS=1 npx mocha --ui tdd --require out/tests/helpers/register-vscode-stub.js --timeout 30000 out/tests/unit/*.test.js out/tests/integration/*.test.js",
-    "test:e2e": "npm run build && npm run compile && vscode-test"
+    "test:e2e": "npm run build && npm run compile && vscode-test",
+    "test:ui": "npm run build && playwright test --project=functional",
+    "test:ui:record": "npm run build && cross-env APL_E2E_RECORD=1 playwright test --project=functional",
+    "test:ui:dyalog": "npm run build && playwright test --project=dyalog",
+    "test:ui:visual": "npm run build && playwright test --project=visual",
+    "test:ui:visual:local": "npm run build && cross-env BASELINE_DIR=.vscode-test/e2e/baselines-local playwright test --project=visual",
+    "test:ui:visual:local:update": "npm run build && cross-env BASELINE_DIR=.vscode-test/e2e/baselines-local UPDATE_BASELINES=1 playwright test --project=visual",
+    "test:ui:report": "playwright show-report"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/glob": "^7.2.0",
     "@types/mocha": "^9.1.1",
     "@types/node": "^14.14.37",
@@ -51,8 +59,8 @@
     "@typescript-eslint/parser": "^5.17.0",
     "@vscode/debugadapter": "^1.56.0",
     "@vscode/debugadapter-testsupport": "^1.56.0",
-    "@vscode/test-cli": "^0.0.12",
-    "@vscode/test-electron": "^2.5.2",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.1.0",
     "await-notify": "^1.0.1",
     "base64-js": "^1.5.1",
     "cross-env": "^10.1.0",
@@ -68,7 +76,9 @@
     "vsce": "^2.7.0"
   },
   "main": "./dist/extension.js",
-  "extensionKind": ["workspace"],
+  "extensionKind": [
+    "workspace"
+  ],
   "activationEvents": [
     "onDebugResolve:apl",
     "onDebugDynamicConfigurations:apl",
